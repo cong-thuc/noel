@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Phương Thảo 🎄</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin: 20px 0;
+            text-shadow: 0 0 15px #ff0000;
+        }
+
+        #typing {
+            font-size: 22px;
+            margin: 20px;
+            min-height: 150px;
+            line-height: 1.8;
+            max-width: 85%;
+            font-weight: 500;
+            color: #f1f1f1;
+        }
+
+        .heart {
+            font-size: 75px;
+            animation: pulse 1.2s infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px #ff4d6d);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        #hint {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ffda79;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <audio id="noelMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/973fmx.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>🎄 Merry Christmas 🎄<br>Phương Thảo</h1>
+    
+    <div id="typing"></div>
+    
+    <div class="heart" id="heartBtn" onclick="playMusic()">❤️</div>
+    <p id="hint">Chạm vào trái tim nha!</p>
+
+    <script>
+        const text = `Chúc em Giáng Sinh an lành ❄️\nẤm áp ngập tràn yêu thương \nNiềm vui và hạnh phúc bên gia đình \nChúc em tất cả trừ vất vả 😇\nCười thật nhiều mỗi ngày  😄✨\nHy vọng những điều may mắn và tốt đẹp nhất\nsẽ luôn mỉm cười với em! 🎁`;
+
+        let i = 0;
+        const music = document.getElementById("noelMusic");
+
+        function typingEffect() {
+            if (i < text.length) {
+                let char = text.charAt(i);
+                document.getElementById("typing").innerHTML += char === "\n" ? "<br>" : char;
+                i++;
+                // Tốc độ gõ chữ (75ms mỗi chữ)
+                setTimeout(typingEffect, 75);
+            }
+        }
+
+        function playMusic() {
+            // Phát nhạc bản Last Christmas
+            music.play().then(() => {
+                console.log("Music playing");
+            }).catch(e => {
+                console.error("Playback failed", e);
+            });
+
+            document.getElementById("hint").style.display = "none";
+            document.getElementById("heartBtn").style.animation = "none";
+            
+            if (i === 0) {
+                typingEffect();
+                createSnowEffect();
+            }
+        }
+
+        function createSnowEffect() {
+            // Tạo bông tuyết rơi liên tục
+            setInterval(() => {
+                const snow = document.createElement("div");
+                snow.classList.add("snow");
+                // Ngẫu nhiên giữa bông tuyết và các icon nhỏ xinh
+                const icons = ["❄️", "❅", "❆", "✨", "🤍"];
+                snow.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                
+                snow.style.left = Math.random() * window.innerWidth + "px";
+                snow.style.fontSize = Math.random() * 15 + 10 + "px";
+                snow.style.opacity = Math.random() * 0.8 + 0.2;
+                snow.style.animationDuration = Math.random() * 3 + 4 + "s";
+                
+                document.body.appendChild(snow);
+                
+                setTimeout(() => snow.remove(), 7000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
